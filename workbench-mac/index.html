@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e8edf3">
+<title>Vishnu Uppada — Workbench Glass</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('workbench-glass-appearance')||'light'}catch{}</script>
+</head>
+<body>
+<div class="shell">
+ <aside class="sidebar" id="sidebar">
+  <a href="#/" class="identity"><span class="mark" aria-hidden="true"><span>v</span><span>_</span></span><span>Workbench<small>Vishnu Uppada</small></span></a>
+  <div class="sidebar-label">Workspace</div>
+  <nav class="side-nav" aria-label="Primary navigation">
+   <a href="#/" data-nav="home"><span class="nav-icon" aria-hidden="true">▦</span>Work<span class="nav-count">6</span></a>
+   <a href="#/writing" data-nav="writing"><span class="nav-icon" aria-hidden="true">▤</span>Writing</a>
+   <a href="#/notes" data-nav="notes"><span class="nav-icon" aria-hidden="true">▱</span>Notes<span class="nav-count">3</span></a>
+   <a href="#/tools" data-nav="tools"><span class="nav-icon" aria-hidden="true">⌘</span>Tools</a>
+   <a href="#/about" data-nav="about"><span class="nav-icon" aria-hidden="true">◉</span>About</a>
+  </nav>
+  <div class="sidebar-label">Pinned projects</div>
+  <nav class="pinned-nav" aria-label="Pinned projects">
+   <a href="#/project/runner" data-pin="runner"><span class="pin-icon lilac">⌁</span>Durable agents</a>
+   <a href="#/project/stash" data-pin="stash"><span class="pin-icon green">▣</span>agentstash</a>
+   <a href="#/project/pipeline" data-pin="pipeline"><span class="pin-icon blue">›_</span>Data sync</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="local-status"><i></i> Local workspace</div>
+    <button class="appearance" id="appearance" aria-label="Toggle dark appearance"><span aria-hidden="true" id="appearance-icon">◐</span><span id="appearance-text">Light appearance</span></button>
+  </div>
+ </aside>
+ <div class="workspace">
+  <header class="topbar">
+   <div class="toolbar-leading"><button class="toolbar-button sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation" aria-expanded="true"><span aria-hidden="true">▥</span></button><span class="toolbar-divider"></span><div class="crumb"><span>Workbench</span><strong id="route-caption">Work</strong></div></div>
+   <div class="toolbar-actions">
+    <div class="view-control" id="view-control" aria-label="Work gallery view"><button data-view="gallery" aria-label="Gallery view" aria-pressed="true" title="Gallery view">▦</button><button data-view="list" aria-label="List view" aria-pressed="false" title="List view">☰</button></div>
+    <button class="search-button" id="search" aria-label="Search workbench"><span aria-hidden="true">⌕</span><span class="search-label">Search</span><kbd>⌘ K</kbd></button>
+   </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <footer><span>Vishnu Uppada <span class="soft">/ Workbench</span></span><span>Built for the curious. <a href="#/about">About this site ↗</a></span></footer>
+ </div>
+</div>
+<dialog id="search-dialog"><form method="dialog"><button class="close" aria-label="Close search">×</button></form><label for="search-input">Find something</label><input id="search-input" type="search" placeholder="Search projects, notes, tools…" autocomplete="off"><div id="search-results"></div></dialog>
+<script type="module" src="app.js"></script>
+<script type="module" src="glass.js"></script>
+</body></html>
