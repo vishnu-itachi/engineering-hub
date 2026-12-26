@@ -62,3 +62,28 @@ The designs can be served as static files from any static host using relative UR
 ## Design references
 
 Workbench takes broad inspiration from project-gallery portfolios, including [Marco Cornacchia's work page](https://www.marco.fyi/work), without copying its assets or exact design. Workbench Glass adapts published principles from [BAMA's mac-design skill](https://github.com/daveebbelaar/bama/tree/main/skills/design/mac-design) for a web interface, not a native application.
+
+### Typography — Engineering Workspace (`zed-journal/`)
+
+The site uses local system fonts; there are no external font downloads.
+
+| Role | Current design | CSS font stack |
+|---|---|---|
+| Headlines and article headings | Georgia | `Georgia, "Times New Roman", serif` |
+| Blog prose, dates, table of contents and code | System monospace (typically SF Mono on macOS) | `ui-monospace, "SFMono-Regular", Consolas, monospace` |
+| Navigation, controls and general UI | System sans-serif (San Francisco on macOS, Segoe UI on Windows) | `-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif` |
+
+#### Typography on Zed's website
+
+The original [Zed blog](https://zed.dev/blog) uses its own bundled web fonts. The following families were confirmed from the site's font preloads, stylesheet declarations and [article markup](https://zed.dev/blog/gpui-own-repository) on 26 December 2026.
+
+| Font | Role on zed.dev | Approximation in this design |
+|---|---|---|
+| IBM Plex Serif (variable, 300–700; normal and italic) | Large page titles, featured article titles and section headings | Georgia |
+| iA Writer Quattro S (regular, bold, italic and bold italic) | Default site text, article body, archive titles and standard navigation | System monospace in the blog; system sans-serif in navigation |
+| Lilex (regular) | Monospaced metadata, dates, subheaders and code typography | System monospace |
+| IBM Plex Sans | Additional sans-serif web font declared by the site; not the default blog prose font | System sans-serif |
+
+iA Writer Quattro S has a technically styled, proportional design. The reference blog's body text is therefore not a conventional fixed-width monospace font. The fonts listed above refer to the website, not the editor's configurable UI or buffer fonts. This project uses system-font approximations and does not bundle Zed's font files.
+
+Sources: [Zed blog](https://zed.dev/blog), [example article](https://zed.dev/blog/gpui-own-repository), [Zed attributions](https://zed.dev/attributions). Website font assignments were identified from the live HTML and CSS, including `font-plex-serif`, `font-zed-mono` and the default `writer` family.
