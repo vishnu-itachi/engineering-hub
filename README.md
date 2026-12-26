@@ -1,18 +1,19 @@
-# Engineering Hub — five personal site designs
+# Engineering Hub — six personal site designs
 
-A collection of **five independent, interactive web design concepts** for a software engineer’s portfolio, writing, notes, side projects and developer tools. No front-end build, dependencies, external assets, telemetry, API keys or database.
+A collection of **six independent, interactive web design concepts** for a software engineer’s portfolio, writing, notes, side projects and developer tools. No front-end build, dependencies, external assets, telemetry, API keys or database.
 
 ## Explore the designs
 
 | Design | Style | Directory |
 |---|---|---|
+| Engineering Workspace | Crisp grid, cobalt typography and dark interactive examples | [zed-journal/](zed-journal/) |
 | Workbench | Project-first portfolio with interactive previews, soft colors and motion | [workbench/](workbench/) |
 | Workbench Glass | macOS-inspired sidebar workspace, light/dark themes and gallery/list views | [workbench-mac/](workbench-mac/) |
 | Engineering Atlas | Editorial journal meets a technical workspace, with animated execution diagrams | [hybrid/](hybrid/) |
 | Field Journal | Writing-first engineering journal, moss-green editorial style | [field-journal/](field-journal/) |
 | The Lab Book | Technical notebook with terminal-inspired details and working utilities | [lab-book/](lab-book/) |
 
-Start at the [design chooser](index.html) to browse all five. The archive includes ten earlier visual concepts: [initial sketches](concepts/initial.html) and [refined sketches](concepts/refined.html). Unlike the five full sites, these are visual mockups. Each design has its own entry page and hash-based navigation.
+Start at the [design chooser](index.html) to browse all six. The archive includes ten earlier visual concepts: [initial sketches](concepts/initial.html) and [refined sketches](concepts/refined.html). Unlike the six full sites, these are visual mockups. Each design has its own entry page and hash-based navigation.
 
 ## Run locally
 
@@ -39,11 +40,12 @@ The project descriptions, metrics, workflow logs and artifacts are illustrative.
 ## Project structure
 
 ```text
-index.html          Five-design chooser
+index.html          Six-design chooser
 assets/             Shared content, logic, CSS and motion for the journal themes
 field-journal/      Editorial journal
 lab-book/           Technical notebook
 hybrid/             Engineering Atlas
+zed-journal/         Zed-inspired personal site
 workbench/          Standalone portfolio
 workbench-mac/      Standalone macOS-inspired variant
 concepts/           Archived design explorations (10 visual mockups)
