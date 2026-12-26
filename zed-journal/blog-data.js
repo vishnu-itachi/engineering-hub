@@ -1,6 +1,38 @@
 import {articles as existing} from '../assets/content.js';
 
 const additional=[
+ {id:'value-of-boring-software',type:'Essay',textOnly:true,title:'The value of boring software',topic:'Developer tools',date:'2026-12-26',summary:'On choosing simple systems, leaving room for uncertainty, and making software easier to maintain.',sections:[
+ ['Complexity has a cost',[
+  {type:'p',text:'Every engineering decision comes with a story about the future. We imagine more traffic, more users, a growing team, or a product that will eventually need features we have not built yet. Sometimes those predictions are right. Often, the reality turns out to be different.'},
+  {type:'p',text:'The difficulty is that a sophisticated solution begins charging interest immediately. It needs documentation, monitoring, upgrades and people who understand how it works. The benefit, however, might only arrive months later. A small service with a clear purpose can be more valuable than an elaborate platform waiting for a problem to solve.'},
+  {type:'quote',text:'The simplest system that meets the real requirements is a good starting point. Complexity should earn its place.'}
+ ]],
+ ['Start with the actual problem',[
+  {type:'p',text:'Before deciding which technology to use, write down what a successful outcome looks like. For a background data job, that might mean processing every record eventually, surviving an interrupted worker, and producing an output that another system can consume.'},
+  {type:'p',text:'Once those requirements are clear, compare solutions using their failure modes as well as their happy paths. A simple queue, a worker and a database might already meet them. A more complicated orchestration layer becomes useful when dependencies, scheduling or recovery genuinely demand it.'},
+  {type:'ul',items:['What must remain true when the process fails?','How much data or work can be lost, repeated or delayed?','Who will operate this system six months from now?','What evidence would make a more complex design worthwhile?']},
+  {type:'p',text:'These questions uncover the real constraints. They also give future readers the context needed to understand a decision that might otherwise look arbitrary.'}
+ ]],
+ ['Prefer explicit boundaries',[
+  {type:'p',text:'A useful boundary is one that lets you reason about part of a system independently. An API has a contract. A job has an input and an output. A storage component has a durability guarantee. Each boundary describes which assumptions can safely be made by the code on the other side.'},
+  {type:'p',text:'A boundary is also a place to observe what is happening. Record the outcome of a request, track the status of a job, and keep enough information to investigate failures. If an engineer cannot tell whether a job completed without reading the entire implementation, the design could probably be clearer.'},
+  {type:'p',text:'**Clarity is an operational property.** It reduces the number of things someone needs to understand before they can safely change a system.'}
+ ]],
+ ['Make maintenance part of the design',[
+  {type:'p',text:'A project does not end when its first successful request reaches production. Someone will need to update a dependency, migrate a database, restore a backup, or work out why a deployment behaves differently from the previous one.'},
+  {type:'p',text:'Those ordinary tasks deserve some attention while the system is being built. A short runbook, predictable configuration and a reliable test suite can be more useful than an impressive architecture diagram.'},
+  {type:'h3',text:'A practical maintenance checklist'},
+  {type:'ol',items:['Document how to run the system from a fresh checkout.','Keep configuration separate from credentials.','Write a test for a failure that would be expensive to recover from.','Record important decisions and the conditions that might change them.','Make routine upgrades and rollbacks easy to repeat.']}
+ ]],
+ ['When complexity is justified',[
+  {type:'p',text:'There are plenty of situations where a simple approach stops being sufficient. A data pipeline may outgrow a single machine. A workflow may need stronger recovery guarantees. A system serving several teams may require clearer isolation. These are good reasons to introduce new machinery.'},
+  {type:'p',text:'The useful distinction is whether the additional machinery resolves an observed constraint. Measure the bottleneck, describe the failed assumption, and decide how the new design will improve the situation. Treat that decision as a hypothesis that can be revisited.'}
+ ]],
+ ['Leave the next person a clear path',[
+  {type:'p',text:'Software will always change because the work it supports changes. A modest system can be a good foundation when its boundaries are clear, its tests catch the important failures and its decisions are easy to revisit.'},
+  {type:'p',text:'The goal is to build systems where adding a feature, diagnosing a bug or replacing a component feels like a manageable engineering task. A design that gives people confidence to change it has lasting value, long after the novelty of its technology has faded.'}
+ ]]
+ ]},
  {id:'idempotent-jobs',type:'Essay',title:'Idempotency at the edge of a job',topic:'Cloud infrastructure',date:'2026-11-23',summary:'Designing retry-safe writes when delivery is at least once.',sections:[
  ['The delivery contract','A queue may deliver a message more than once. The consumer needs to distinguish a repeated delivery of the same logical operation from a genuinely new request. The message identifier alone may be insufficient if the publisher also retries.'],
  ['The operation key','Choose a stable key from the business operation, then reserve it in persistent storage with an atomic conditional write. Store the operation result and status so a later consumer can distinguish completed work from a job still in progress.'],

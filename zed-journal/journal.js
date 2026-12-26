@@ -62,9 +62,23 @@ const snippets={
  'incremental-data':{lang:'sql',text:'SELECT * FROM source_events\nWHERE updated_at >= :last_cursor - INTERVAL \'1 day\'\nORDER BY updated_at, event_id;'}
 };
 function snippet(a){const c=snippets[a.id];return c?'<div class="blog-code"><div><span>'+c.lang+'</span><button data-copy-code>Copy code</button></div><pre><code>'+esc(c.text)+'</code></pre></div>':'';}
+function inlineText(text){return esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');}
+function bodyBlocks(body){
+ if(typeof body==='string')return '<p>'+inlineText(body)+'</p>';
+ return body.map(block=>{
+  if(block.type==='ul'||block.type==='ol')return '<'+block.type+'>'+block.items.map(item=>'<li>'+inlineText(item)+'</li>').join('')+'</'+block.type+'>';
+  if(block.type==='quote')return '<blockquote>'+inlineText(block.text)+'</blockquote>';
+  if(block.type==='h3')return '<h3>'+inlineText(block.text)+'</h3>';
+  return '<p>'+inlineText(block.text)+'</p>';
+ }).join('');
+}
+function readingMinutes(a){
+ const words=a.sections.flatMap(([heading,body])=>[heading,...(typeof body==='string'?[body]:body.flatMap(b=>b.items||[b.text]))]).join(' ').trim().split(/\s+/).length;
+ return Math.max(1,Math.ceil(words/220));
+}
 function post(a){
  const kind=demos[a.id],related=relatedArticles(a);
- return '<div class="blog-post"><header class="post-banner"><a class="post-back" href="#/writing">← All posts</a><div class="post-topic">'+esc(a.topic)+'</div><h1>'+esc(a.title)+'</h1><p>'+esc(a.summary)+'</p><div class="post-author"><span>'+badgeAvatar()+' Vishnu Uppada</span><time>'+date(a.date)+'</time></div></header><div class="post-layout"><article class="article post-body">'+a.sections.map(([h,p],i)=>'<section id="part-'+i+'"><h2>'+esc(h)+' <a class="heading-anchor" href="#/post/'+a.id+'" data-jump="part-'+i+'" aria-label="Jump to '+esc(h)+'">#</a></h2><p>'+esc(p)+'</p>'+(i===0?snippet(a):'')+(i===1&&kind?'<div id="experiment" class="article-lab"><h3>Try it yourself</h3><p>'+extra[kind][0]+'</p>'+lab(kind)+'<p class="callout">'+extra[kind][1]+'</p></div>':'')+'</section>').join('')+'<div class="post-disclaimer">Example article for the portfolio demo. Code and models are illustrative.</div></article><aside class="post-outline"><p>On this page</p><div>'+a.sections.map(([h],i)=>'<a href="#/post/'+a.id+'" data-jump="part-'+i+'">'+esc(h)+'</a>'+(i===1&&kind?'<a class="outline-sub" href="#/post/'+a.id+'" data-jump="experiment">Interactive experiment</a>':'')).join('')+'</div><a class="outline-tool" href="#/tools"><span>Explore the tools</span><span>↗</span></a></aside></div><section class="related-posts"><h2>Related posts</h2><p>More notes from the journal.</p>'+related.map(archiveRow).join('')+'</section></div>';
+ return '<div class="blog-post'+(a.textOnly?' text-only-post':'')+'"><header class="post-banner"><a class="post-back" href="#/writing">← All posts</a><div class="post-topic">'+esc(a.topic)+'</div><h1>'+esc(a.title)+'</h1><p>'+esc(a.summary)+'</p><div class="post-author"><span>'+badgeAvatar()+' Vishnu Uppada</span><time>'+date(a.date)+'</time>'+(a.textOnly?'<span class="reading-time">'+readingMinutes(a)+' min read</span>':'')+'</div></header><div class="post-layout"><article class="article post-body">'+a.sections.map(([h,p],i)=>'<section id="part-'+i+'"><h2>'+esc(h)+' <a class="heading-anchor" href="#/post/'+a.id+'" data-jump="part-'+i+'" aria-label="Jump to '+esc(h)+'">#</a></h2>'+bodyBlocks(p)+(i===0?snippet(a):'')+(i===1&&kind?'<div id="experiment" class="article-lab"><h3>Try it yourself</h3><p>'+extra[kind][0]+'</p>'+lab(kind)+'<p class="callout">'+extra[kind][1]+'</p></div>':'')+'</section>').join('')+'<div class="post-disclaimer">'+(a.textOnly?'Original sample essay for the portfolio demo.':'Example article for the portfolio demo. Code and models are illustrative.')+'</div></article><aside class="post-outline"><p>On this page</p><div>'+a.sections.map(([h],i)=>'<a href="#/post/'+a.id+'" data-jump="part-'+i+'">'+esc(h)+'</a>'+(i===1&&kind?'<a class="outline-sub" href="#/post/'+a.id+'" data-jump="experiment">Interactive experiment</a>':'')).join('')+'</div>'+(a.textOnly?'':'<a class="outline-tool" href="#/tools"><span>Explore the tools</span><span>↗</span></a>')+'</aside></div><section class="related-posts"><h2>Related posts</h2><p>More notes from the journal.</p>'+related.map(archiveRow).join('')+'</section></div>';
 }
 function render(){
  generation++;

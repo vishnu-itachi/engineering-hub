@@ -21,3 +21,11 @@ test('Related articles exclude selected post and prioritize its topic',()=>{
  assert.ok(r.every(b=>b.id!==a.id));
  assert.equal(r[0].topic,a.topic);
 });
+test('Text-only essay provides rich prose sections and is discoverable',()=>{
+ const essay=articles.find(a=>a.id==='value-of-boring-software');
+ assert.equal(essay.textOnly,true);
+ assert.equal(essay.sections.length,6);
+ const types=essay.sections.flatMap(([,blocks])=>blocks.map(block=>block.type));
+ for(const type of ['p','quote','ul','ol','h3'])assert.ok(types.includes(type));
+ assert.equal(filterArticles('Developer tools','boring software')[0].id,essay.id);
+});
